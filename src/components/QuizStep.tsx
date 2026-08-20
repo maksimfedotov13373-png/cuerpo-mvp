@@ -1,0 +1,61 @@
+import { motion } from "framer-motion"
+import type { QuizOption } from "@/lib/data"
+import { staggerContainer, fadeUp } from "@/lib/motion"
+
+interface QuizStepProps {
+  title: string
+  subtitle?: string
+  options: QuizOption[]
+  onSelect: (value: string) => void
+}
+
+export default function QuizStep({ title, subtitle, options, onSelect }: QuizStepProps) {
+  return (
+    <div className="flex flex-col gap-8">
+      <div className="text-center">
+        <motion.h2
+          className="font-heading text-4xl font-semibold text-graphite md:text-5xl"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {title}
+        </motion.h2>
+        {subtitle && (
+          <motion.p
+            className="mt-3 text-base text-graphite-soft"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.5 }}
+          >
+            {subtitle}
+          </motion.p>
+        )}
+      </div>
+
+      <motion.div
+        className="grid grid-cols-1 gap-4 sm:grid-cols-2"
+        variants={staggerContainer}
+        initial="hidden"
+        animate="visible"
+      >
+        {options.map((opt) => (
+          <motion.button
+            key={opt.value}
+            variants={fadeUp}
+            type="button"
+            onClick={() => onSelect(opt.value)}
+            className="group flex items-center gap-4 rounded-2xl border border-border bg-white p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-olive hover:shadow-[0_16px_48px_rgba(92,122,91,0.12)] focus-visible:outline-2 focus-visible:outline-olive"
+          >
+            <span className="flex size-12 items-center justify-center rounded-xl bg-olive-light text-2xl transition-colors duration-300 group-hover:bg-olive group-hover:text-white">
+              {opt.icon}
+            </span>
+            <span className="font-heading text-xl font-semibold text-graphite transition-colors group-hover:text-olive-dark">
+              {opt.label}
+            </span>
+          </motion.button>
+        ))}
+      </motion.div>
+    </div>
+  )
+}

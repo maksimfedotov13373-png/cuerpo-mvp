@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-heading: 'Cormorant Garamond', 'Georgia', serif;
+  --font-sans: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+
+  --color-cream: #FAF7F2;
+  --color-cream-deep: #F0EBE3;
+  --color-sand: #E8E0D4;
+  --color-graphite: #2C2825;
+  --color-graphite-soft: #7A7067;
+  --color-olive: #5C7A5B;
+  --color-olive-dark: #3D5A3C;
+  --color-olive-light: #D4E5D2;
+  --color-olive-muted: #A3B8A2;
+  --color-terracotta: #C4956A;
+  --color-terracotta-light: #E8D5C0;
+  --color-border: #E8E0D4;
+  --color-ring: #5C7A5B;
+  --color-background: #FAF7F2;
+  --color-foreground: #2C2825;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+}
+
+:root {
+  --background: #FAF7F2;
+  --foreground: #2C2825;
+  --card: #FFFFFF;
+  --card-foreground: #2C2825;
+  --primary: #5C7A5B;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F0EBE3;
+  --secondary-foreground: #2C2825;
+  --muted: #F0EBE3;
+  --muted-foreground: #7A7067;
+  --accent: #C4956A;
+  --accent-foreground: #FFFFFF;
+  --border: #E8E0D4;
+  --ring: #5C7A5B;
+  --radius: 1.125rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: rgba(92, 122, 91, 0.2);
+  }
+}
+
+@utility container-x {
+  margin-inline: auto;
+  max-width: 72rem;
+  padding-inline: 1.25rem;
+}
